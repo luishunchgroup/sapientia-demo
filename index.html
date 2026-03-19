@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sapientia Engine — GeekDom Demo</title>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0a;
+    --text: #e0e0e0;
+    --accent: #4a9eff;
+    --card-bg: #141414;
+    --border: #1e1e1e;
+    --muted: #888;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Layout ── */
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  section {
+    padding: 100px 0;
+  }
+
+  section + section {
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── Typography ── */
+  h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; }
+
+  h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.1; }
+  h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 20px; }
+  h3 { font-size: 1.2rem; margin-bottom: 8px; }
+
+  .section-label {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(74,158,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1s ease-out both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-engine {
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    color: var(--muted);
+    margin-top: 16px;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-stat {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: var(--text);
+    font-weight: 600;
+    margin-top: 12px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 16px 48px;
+    background: var(--accent);
+    color: #000;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 6px;
+    letter-spacing: 0.04em;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(74,158,255,0.3);
+  }
+
+  /* ── Problem ── */
+  .problem-text {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    max-width: 720px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .problem-text strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .problem-highlight {
+    color: #ff4a4a;
+    font-weight: 700;
+  }
+
+  /* ── Cards ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 36px 28px;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 40px rgba(74,158,255,0.08);
+  }
+
+  .card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: rgba(74,158,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  /* ── Steps ── */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px;
+    margin-top: 48px;
+    counter-reset: step;
+  }
+
+  .step {
+    text-align: center;
+  }
+
+  .step-number {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .step h3 {
+    margin-bottom: 6px;
+  }
+
+  .step p {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  /* ── Math ── */
+  .math-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .math-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .math-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+  }
+
+  .math-amount {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .math-label {
+    font-size: 0.95rem;
+    color: var(--text);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .math-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* ── Ask ── */
+  .ask-section {
+    text-align: center;
+  }
+
+  .ask-amount {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .ask-runway {
+    font-size: 1.2rem;
+    color: var(--muted);
+    margin-bottom: 48px;
+  }
+
+  .ask-list {
+    display: inline-block;
+    text-align: left;
+    max-width: 480px;
+  }
+
+  .ask-list li {
+    list-style: none;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 1rem;
+    color: var(--text);
+  }
+
+  .ask-list li::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-right: 12px;
+    vertical-align: middle;
+  }
+
+  .ask-list li:last-child {
+    border-bottom: none;
+  }
+
+  /* ── Footer ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 48px 24px;
+    text-align: center;
+  }
+
+  .footer-company {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+  }
+
+  .footer-motto {
+    font-style: italic;
+    color: var(--accent);
+    font-size: 0.85rem;
+    margin-top: 12px;
+    letter-spacing: 0.1em;
+  }
+
+  .footer-trust {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    section { padding: 64px 0; }
+    .card { padding: 28px 20px; }
+    .steps { gap: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-engine">Sapientia Engine</div>
+    <h1>The intelligence layer<br>for contractors</h1>
+    <p class="hero-sub">One click. One proposal. 75 seconds.</p>
+    <a href="#solution" class="cta-btn">See the Demo</a>
+  </div>
+</section>
+
+<!-- ══════════════════ PROBLEM ══════════════════ -->
+<section id="problem">
+  <div class="container">
+    <div class="section-label">The Problem</div>
+    <p class="problem-text">
+      Every contractor loses <strong>4 hours per bid</strong>. That is
+      <strong class="problem-highlight">$47,000/year</strong> in unbilled time.
+      The proposal bottleneck kills more contractors than bad work.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════ SOLUTION ══════════════════ -->
+<section id="solution">
+  <div class="container">
+    <div class="section-label">The Solution</div>
+    <h2>Three layers. One engine.</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">BC</div>
+        <h3>Bid Detection</h3>
+        <p>Chrome extension detects bid invitations on BuildingConnected automatically. No copy-paste. No tab switching.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">AI</div>
+        <h3>AI Proposal</h3>
+        <p>Gemini Flash generates scope, estimate, and proposal in 90 seconds. Tailored to your entity, your pricing, your license.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">1</div>
+        <h3>One Click</h3>
+        <p>Button appears on the page. Click it. Proposal arrives in Telegram. Done.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ HOW IT WORKS ══════════════════ -->
+<section id="how">
+  <div class="container">
+    <div class="section-label">How It Works</div>
+    <h2>Four steps. Five minutes.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Install Extension</h3>
+        <p>60 seconds. Chrome dev mode.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Open BuildingConnected</h3>
+        <p>Extension detects bid pages automatically.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Click SA ENGINE</h3>
+        <p>One button. Fires WF-BID-01-v3.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <h3>Proposal in Telegram</h3>
+        <p>5 minutes. Done.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ THE MATH ══════════════════ -->
+<section id="math">
+  <div class="container">
+    <div class="section-label">The Math</div>
+    <h2>Unit economics that scale.</h2>
+    <div class="math-grid">
+      <div class="math-card">
+        <div class="math-amount">$297</div>
+        <div class="math-label">Single Contractor</div>
+        <div class="math-sub">per month</div>
+      </div>
+      <div class="math-card">
+        <div class="math-amount">$29,700</div>
+        <div class="math-label">10 Contractors</div>
+        <div class="math-sub">monthly recurring revenue</div>
+      </div>
+      <div class="math-card">
+        <div class="math-amount">$297,000</div>
+        <div class="math-label">100 Contractors</div>
+        <div class="math-sub">monthly recurring revenue</div>
+      </div>
+      <div class="math-card">
+        <div class="math-amount">$1,799</div>
+        <div class="math-label">Engine Factory Install</div>
+        <div class="math-sub">one-time setup</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ THE ASK ══════════════════ -->
+<section id="ask" class="ask-section">
+  <div class="container">
+    <div class="section-label">The Ask</div>
+    <div class="ask-amount">$35,000</div>
+    <p class="ask-runway">6 months runway</p>
+    <h2>What it buys</h2>
+    <ul class="ask-list">
+      <li>Chrome Web Store launch</li>
+      <li>50 beta contractors onboarded</li>
+      <li>n8n infrastructure + hosting</li>
+      <li>First revenue within 90 days</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <div class="container">
+    <p class="footer-company">Hunch Group LLC &mdash; San Antonio, Texas</p>
+    <p class="footer-company">Luis Enrique Alonso</p>
+    <p class="footer-motto">Sapientia Aeterna</p>
+    <p class="footer-trust">All IP: Alonso Spendthrift Irrevocable Trust</p>
+  </div>
+</footer>
+
+</body>
+</html>
